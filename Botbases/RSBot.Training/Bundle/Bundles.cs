@@ -6,6 +6,7 @@ using RSBot.Training.Bundle.Loop;
 using RSBot.Training.Bundle.Loot;
 using RSBot.Training.Bundle.Movement;
 using RSBot.Training.Bundle.PartyBuffing;
+using RSBot.Training.Bundle.PartyHeal;
 using RSBot.Training.Bundle.Protection;
 using RSBot.Training.Bundle.Resurrect;
 using RSBot.Training.Bundle.Target;
@@ -95,6 +96,14 @@ internal static class Bundles
     public static ResurrectBundle Resurrect { get; } = new();
 
     /// <summary>
+    ///     Gets the PartyHeal.
+    /// </summary>
+    /// <value>
+    ///     The PartyHeal.
+    /// </value>
+    public static PartyHealBundle PartyHeal { get; } = new();
+
+    /// <summary>
     ///     Gets the Protection.
     /// </summary>
     /// <value>
@@ -117,6 +126,7 @@ internal static class Bundles
         Loot.Refresh();
         Loop.Refresh();
         Resurrect.Refresh();
+        PartyHeal.Refresh();
         Protection.Refresh();
     }
 
@@ -132,6 +142,7 @@ internal static class Bundles
         Loot?.Stop();
         Loop?.Stop();
         Resurrect?.Stop();
+        PartyHeal?.Stop();
         Protection?.Stop();
     }
 }

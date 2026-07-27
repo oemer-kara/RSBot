@@ -144,6 +144,11 @@
             groupBox5 = new SDUI.Controls.GroupBox();
             selectedMemberBuffs = new SDUI.Controls.ListView();
             columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            contextMemberBuffs = new SDUI.Controls.ContextMenuStrip();
+            menuToggleHealSkill = new System.Windows.Forms.ToolStripMenuItem();
+            panelHealSettings = new SDUI.Controls.Panel();
+            numMemberHealThreshold = new SDUI.Controls.NumUpDown();
+            lblMemberHealThreshold = new SDUI.Controls.Label();
             separator7 = new SDUI.Controls.Separator();
             groupBox1 = new SDUI.Controls.GroupBox();
             listPartyBuffSkills = new SDUI.Controls.ListView();
@@ -176,6 +181,8 @@
             groupBox1.SuspendLayout();
             contextPartyBuffs.SuspendLayout();
             panel5.SuspendLayout();
+            contextMemberBuffs.SuspendLayout();
+            panelHealSettings.SuspendLayout();
             SuspendLayout();
             // 
             // tabMain
@@ -1726,6 +1733,7 @@
             // 
             groupBox5.BackColor = System.Drawing.Color.Transparent;
             groupBox5.Controls.Add(selectedMemberBuffs);
+            groupBox5.Controls.Add(panelHealSettings);
             groupBox5.Dock = System.Windows.Forms.DockStyle.Right;
             groupBox5.Location = new System.Drawing.Point(635, 8);
             groupBox5.Margin = new System.Windows.Forms.Padding(4);
@@ -1750,16 +1758,75 @@
             selectedMemberBuffs.Location = new System.Drawing.Point(2, 30);
             selectedMemberBuffs.Margin = new System.Windows.Forms.Padding(4);
             selectedMemberBuffs.Name = "selectedMemberBuffs";
-            selectedMemberBuffs.Size = new System.Drawing.Size(287, 504);
+            selectedMemberBuffs.Size = new System.Drawing.Size(287, 464);
             selectedMemberBuffs.TabIndex = 9;
             selectedMemberBuffs.UseCompatibleStateImageBehavior = false;
             selectedMemberBuffs.View = System.Windows.Forms.View.Details;
-            // 
+            selectedMemberBuffs.ContextMenuStrip = contextMemberBuffs;
+            //
             // columnHeader1
-            // 
+            //
             columnHeader1.Text = "Name";
             columnHeader1.Width = 220;
-            // 
+            //
+            // contextMemberBuffs
+            //
+            contextMemberBuffs.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { menuToggleHealSkill });
+            contextMemberBuffs.Name = "contextMemberBuffs";
+            contextMemberBuffs.Size = new System.Drawing.Size(180, 26);
+            //
+            // menuToggleHealSkill
+            //
+            menuToggleHealSkill.Name = "menuToggleHealSkill";
+            menuToggleHealSkill.Size = new System.Drawing.Size(179, 22);
+            menuToggleHealSkill.Text = "Use as heal skill";
+            menuToggleHealSkill.Click += menuToggleHealSkill_Click;
+            //
+            // panelHealSettings
+            //
+            panelHealSettings.Controls.Add(numMemberHealThreshold);
+            panelHealSettings.Controls.Add(lblMemberHealThreshold);
+            panelHealSettings.Dock = System.Windows.Forms.DockStyle.Bottom;
+            panelHealSettings.Location = new System.Drawing.Point(2, 494);
+            panelHealSettings.Margin = new System.Windows.Forms.Padding(4);
+            panelHealSettings.Name = "panelHealSettings";
+            panelHealSettings.Size = new System.Drawing.Size(287, 40);
+            panelHealSettings.TabIndex = 10;
+            //
+            // lblMemberHealThreshold
+            //
+            lblMemberHealThreshold.ApplyGradient = false;
+            lblMemberHealThreshold.AutoSize = true;
+            lblMemberHealThreshold.ForeColor = System.Drawing.Color.FromArgb(0, 0, 0);
+            lblMemberHealThreshold.Gradient = new System.Drawing.Color[]
+    {
+    System.Drawing.Color.Gray,
+    System.Drawing.Color.Black
+    };
+            lblMemberHealThreshold.GradientAnimation = false;
+            lblMemberHealThreshold.Location = new System.Drawing.Point(6, 10);
+            lblMemberHealThreshold.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblMemberHealThreshold.Name = "lblMemberHealThreshold";
+            lblMemberHealThreshold.Size = new System.Drawing.Size(90, 20);
+            lblMemberHealThreshold.TabIndex = 0;
+            lblMemberHealThreshold.Text = "Heal at HP%:";
+            //
+            // numMemberHealThreshold
+            //
+            numMemberHealThreshold.BackColor = System.Drawing.Color.Transparent;
+            numMemberHealThreshold.Font = new System.Drawing.Font("Segoe UI", 9.25F);
+            numMemberHealThreshold.ForeColor = System.Drawing.Color.FromArgb(0, 0, 0);
+            numMemberHealThreshold.Location = new System.Drawing.Point(180, 4);
+            numMemberHealThreshold.Margin = new System.Windows.Forms.Padding(4);
+            numMemberHealThreshold.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
+            numMemberHealThreshold.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+            numMemberHealThreshold.MinimumSize = new System.Drawing.Size(90, 27);
+            numMemberHealThreshold.Name = "numMemberHealThreshold";
+            numMemberHealThreshold.Size = new System.Drawing.Size(90, 27);
+            numMemberHealThreshold.TabIndex = 1;
+            numMemberHealThreshold.Value = new decimal(new int[] { 0, 0, 0, 0 });
+            numMemberHealThreshold.ValueChanged += numMemberHealThreshold_ValueChanged;
+            //
             // separator7
             // 
             separator7.Dock = System.Windows.Forms.DockStyle.Left;
@@ -1863,9 +1930,9 @@
             checkHideLowerLevelSkills.UseVisualStyleBackColor = false;
             //checkHideLowerLevelSkills.Visible = false;
             checkHideLowerLevelSkills.CheckedChanged += checkHideLowerLevelSkills_CheckedChanged;
-            // 
+            //
             // Main
-            // 
+            //
             AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             Controls.Add(tabMain);
@@ -1901,6 +1968,9 @@
             contextPartyBuffs.ResumeLayout(false);
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
+            contextMemberBuffs.ResumeLayout(false);
+            panelHealSettings.ResumeLayout(false);
+            panelHealSettings.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -2030,5 +2100,10 @@
         private SDUI.Controls.CheckBox checkBoxJoinByName;
         private SDUI.Controls.CheckBox checkBoxFollowMaster;
         private SDUI.Controls.Button buttonAddCharToBuffing;
+        private SDUI.Controls.ContextMenuStrip contextMemberBuffs;
+        private System.Windows.Forms.ToolStripMenuItem menuToggleHealSkill;
+        private SDUI.Controls.Panel panelHealSettings;
+        private SDUI.Controls.NumUpDown numMemberHealThreshold;
+        private SDUI.Controls.Label lblMemberHealThreshold;
     }
 }

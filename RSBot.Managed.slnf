@@ -1,0 +1,30 @@
+{
+  "solution": {
+    "path": "RSBot.sln",
+    "projects": [
+      "Application\\RSBot\\RSBot.csproj",
+      "Application\\RSBot.Updater\\RSBot.Updater.csproj",
+      "Botbases\\RSBot.Alchemy\\RSBot.Alchemy.csproj",
+      "Botbases\\RSBot.Lure\\RSBot.Lure.csproj",
+      "Botbases\\RSBot.Trade\\RSBot.Trade.csproj",
+      "Botbases\\RSBot.Training\\RSBot.Training.csproj",
+      "Library\\RSBot.Core\\RSBot.Core.csproj",
+      "Library\\RSBot.FileSystem\\RSBot.FileSystem.csproj",
+      "Library\\RSBot.NavMeshApi\\RSBot.NavMeshApi.csproj",
+      "Plugins\\RSBot.Chat\\RSBot.Chat.csproj",
+      "Plugins\\RSBot.CommandCenter\\RSBot.CommandCenter.csproj",
+      "Plugins\\RSBot.General\\RSBot.General.csproj",
+      "Plugins\\RSBot.Inventory\\RSBot.Inventory.csproj",
+      "Plugins\\RSBot.Items\\RSBot.Items.csproj",
+      "Plugins\\RSBot.Log\\RSBot.Log.csproj",
+      "Plugins\\RSBot.Map\\RSBot.Map.csproj",
+      "Plugins\\RSBot.Party\\RSBot.Party.csproj",
+      "Plugins\\RSBot.Protection\\RSBot.Protection.csproj",
+      "Plugins\\RSBot.Quest\\RSBot.Quest.csproj",
+      "Plugins\\RSBot.ServerInfo\\RSBot.ServerInfo.csproj",
+      "Plugins\\RSBot.Skills\\RSBot.Skills.csproj",
+      "Plugins\\RSBot.Statistics\\RSBot.Statistics.csproj",
+      "SDUI\\SDUI\\SDUI.csproj"
+    ]
+  }
+}

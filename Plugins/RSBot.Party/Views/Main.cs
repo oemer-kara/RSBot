@@ -38,6 +38,12 @@ public partial class Main : DoubleBufferedControl
     private ListViewItem _selectedBuffingGroup;
 
     /// <summary>
+    ///     Prevents <see cref="numMemberHealThreshold_ValueChanged" /> from saving while the value is
+    ///     being populated from a newly-selected member rather than edited by the user.
+    /// </summary>
+    private bool _loadingMemberHeal;
+
+    /// <summary>
     ///     Initializes a new instance of the <see cref="Main" /> class.
     /// </summary>
     public Main()
@@ -903,6 +909,71 @@ public partial class Main : DoubleBufferedControl
             clone.SubItems.RemoveAt(1);
             selectedMemberBuffs.Items.Add(clone);
         }
+
+        RefreshHealSkillMarker(member);
+
+        _loadingMemberHeal = true;
+        numMemberHealThreshold.Value = member.HealThreshold;
+        _loadingMemberHeal = false;
+    }
+
+    /// <summary>
+    ///     Marks the buffing member's heal skill (if any) in the <see cref="selectedMemberBuffs" /> list.
+    /// </summary>
+    private void RefreshHealSkillMarker(BuffingPartyMember member)
+    {
+        foreach (ListViewItem item in selectedMemberBuffs.Items)
+        {
+            var skill = item.Tag as SkillInfo;
+            var isHealSkill = skill != null && member.HealSkillIds.Contains(skill.Id);
+
+            item.Font = isHealSkill ? new Font(item.Font, FontStyle.Bold) : new Font(item.Font, FontStyle.Regular);
+            item.Text = isHealSkill && !item.Text.StartsWith("♥ ") ? $"♥ {item.Text}" : item.Text.Replace("♥ ", "");
+        }
+    }
+
+    /// <summary>
+    ///     Handles the Click event of the menuToggleHealSkill control.
+    /// </summary>
+    private void menuToggleHealSkill_Click(object sender, EventArgs e)
+    {
+        if (listViewPartyMembers.SelectedItems.Count == 0 || selectedMemberBuffs.SelectedItems.Count == 0)
+            return;
+
+        var memberName = listViewPartyMembers.SelectedItems[0].Text;
+        var buffingMember = _buffings.Find(p => p.Group == _selectedBuffingGroup.Text && p.Name == memberName);
+        if (buffingMember == null)
+            return;
+
+        foreach (ListViewItem viewItem in selectedMemberBuffs.SelectedItems)
+        {
+            var skill = viewItem.Tag as SkillInfo;
+            if (skill == null)
+                continue;
+
+            if (!buffingMember.HealSkillIds.Remove(skill.Id))
+                buffingMember.HealSkillIds.Add(skill.Id);
+        }
+
+        RefreshHealSkillMarker(buffingMember);
+        SaveBuffingPartyMembers();
+    }
+
+    /// <summary>
+    ///     Handles the ValueChanged event of the numMemberHealThreshold control.
+    /// </summary>
+    private void numMemberHealThreshold_ValueChanged(object sender, EventArgs e)
+    {
+        if (_loadingMemberHeal || listViewPartyMembers.SelectedItems.Count == 0)
+            return;
+
+        var memberName = listViewPartyMembers.SelectedItems[0].Text;
+        var buffingMember = _buffings.Find(p => p.Group == _selectedBuffingGroup.Text && p.Name == memberName);
+        if (buffingMember == null)
+            return;
+
+        buffingMember.HealThreshold = (byte)numMemberHealThreshold.Value;
+        SaveBuffingPartyMembers();
     }
 
     private void btnAddBuffToMember_Click(object sender, EventArgs e)
@@ -977,6 +1048,7 @@ public partial class Main : DoubleBufferedControl
                 continue;
 
             buffingMember.Buffs.Remove(skill.Id);
+            buffingMember.HealSkillIds.Remove(skill.Id);
             viewItem.Remove();
 
             var mainItem = listPartyBuffSkills.Items.Cast<ListViewItem>().FirstOrDefault(p => p.Tag == skill);

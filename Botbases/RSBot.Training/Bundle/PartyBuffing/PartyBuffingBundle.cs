@@ -50,7 +50,7 @@ internal class PartyBuffingBundle : IBundle
 
         foreach (var member in members)
         {
-            var buffingMember = BuffingPartyMembers.Find(p => p.Name == member.Name);
+            var buffingMember = BuffingPartyMembers.Find(p => p.Group == selectedGroup && p.Name == member.Name);
             if (buffingMember == null)
                 continue;
 
@@ -67,6 +67,11 @@ internal class PartyBuffingBundle : IBundle
 
             foreach (var buff in buffingMember.Buffs)
             {
+                // Heal skills are only cast by PartyHealBundle when HP drops below the configured
+                // threshold, not unconditionally like a regular buff.
+                if (buffingMember.HealSkillIds.Contains(buff))
+                    continue;
+
                 var skill = Game.Player.Skills.GetSkillInfoById(buff);
 
                 if (skill == null || skill.HasCooldown)

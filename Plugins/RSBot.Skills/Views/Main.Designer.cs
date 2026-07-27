@@ -61,6 +61,9 @@
             checkAcceptResurrection = new SDUI.Controls.CheckBox();
             label3 = new SDUI.Controls.Label();
             checkResurrectParty = new SDUI.Controls.CheckBox();
+            lblHealDelay = new SDUI.Controls.Label();
+            lblHealDelaySec = new SDUI.Controls.Label();
+            numHealDelay = new SDUI.Controls.NumUpDown();
             groupBoxAdvancedBuff = new SDUI.Controls.GroupBox();
             checkCastBuffsBetweenAttacks = new SDUI.Controls.CheckBox();
             checkCastBuffsDuringWalkBack = new SDUI.Controls.CheckBox();
@@ -427,6 +430,7 @@
             tabPage2.Controls.Add(groupBoxAdvancedBuff);
             tabPage2.Controls.Add(grpMasteryUpdate);
             tabPage2.Controls.Add(groupAdvancedSetup);
+            tabPage2.AutoScroll = true;
             tabPage2.Location = new System.Drawing.Point(4, 28);
             tabPage2.Margin = new System.Windows.Forms.Padding(0);
             tabPage2.Name = "tabPage2";
@@ -446,13 +450,16 @@
             groupBoxAutomatedResurrection.Controls.Add(checkAcceptResurrection);
             groupBoxAutomatedResurrection.Controls.Add(label3);
             groupBoxAutomatedResurrection.Controls.Add(checkResurrectParty);
+            groupBoxAutomatedResurrection.Controls.Add(lblHealDelay);
+            groupBoxAutomatedResurrection.Controls.Add(lblHealDelaySec);
+            groupBoxAutomatedResurrection.Controls.Add(numHealDelay);
             groupBoxAutomatedResurrection.Location = new System.Drawing.Point(7, 5);
             groupBoxAutomatedResurrection.Margin = new System.Windows.Forms.Padding(7, 5, 0, 0);
             groupBoxAutomatedResurrection.Name = "groupBoxAutomatedResurrection";
             groupBoxAutomatedResurrection.Padding = new System.Windows.Forms.Padding(4, 12, 4, 4);
             groupBoxAutomatedResurrection.Radius = 10;
             groupBoxAutomatedResurrection.ShadowDepth = 4;
-            groupBoxAutomatedResurrection.Size = new System.Drawing.Size(465, 193);
+            groupBoxAutomatedResurrection.Size = new System.Drawing.Size(465, 226);
             groupBoxAutomatedResurrection.TabIndex = 11;
             groupBoxAutomatedResurrection.TabStop = false;
             groupBoxAutomatedResurrection.Text = "Automated resurrection";
@@ -611,14 +618,66 @@
             checkResurrectParty.Text = "Auto resurrect party members";
             checkResurrectParty.UseVisualStyleBackColor = false;
             checkResurrectParty.CheckedChanged += settings_CheckedChanged;
-            // 
+            //
+            // lblHealDelay
+            //
+            lblHealDelay.ApplyGradient = false;
+            lblHealDelay.AutoSize = true;
+            lblHealDelay.ForeColor = System.Drawing.Color.FromArgb(0, 0, 0);
+            lblHealDelay.Gradient = new System.Drawing.Color[]
+    {
+    System.Drawing.Color.Gray,
+    System.Drawing.Color.Black
+    };
+            lblHealDelay.GradientAnimation = false;
+            lblHealDelay.Location = new System.Drawing.Point(25, 197);
+            lblHealDelay.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblHealDelay.Name = "lblHealDelay";
+            lblHealDelay.Size = new System.Drawing.Size(231, 20);
+            lblHealDelay.TabIndex = 15;
+            lblHealDelay.Text = "Don't heal char again within  ";
+            //
+            // lblHealDelaySec
+            //
+            lblHealDelaySec.ApplyGradient = false;
+            lblHealDelaySec.AutoSize = true;
+            lblHealDelaySec.ForeColor = System.Drawing.Color.FromArgb(0, 0, 0);
+            lblHealDelaySec.Gradient = new System.Drawing.Color[]
+    {
+    System.Drawing.Color.Gray,
+    System.Drawing.Color.Black
+    };
+            lblHealDelaySec.GradientAnimation = false;
+            lblHealDelaySec.Location = new System.Drawing.Point(412, 197);
+            lblHealDelaySec.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblHealDelaySec.Name = "lblHealDelaySec";
+            lblHealDelaySec.Size = new System.Drawing.Size(30, 20);
+            lblHealDelaySec.TabIndex = 16;
+            lblHealDelaySec.Text = "sec";
+            //
+            // numHealDelay
+            //
+            numHealDelay.BackColor = System.Drawing.Color.Transparent;
+            numHealDelay.Font = new System.Drawing.Font("Segoe UI", 9.25F);
+            numHealDelay.ForeColor = System.Drawing.Color.FromArgb(0, 0, 0);
+            numHealDelay.Location = new System.Drawing.Point(304, 191);
+            numHealDelay.Margin = new System.Windows.Forms.Padding(4);
+            numHealDelay.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            numHealDelay.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numHealDelay.MinimumSize = new System.Drawing.Size(100, 31);
+            numHealDelay.Name = "numHealDelay";
+            numHealDelay.Size = new System.Drawing.Size(100, 31);
+            numHealDelay.TabIndex = 19;
+            numHealDelay.Value = new decimal(new int[] { 5, 0, 0, 0 });
+            numHealDelay.ValueChanged += numSettings_ValueChanged;
+            //
             // groupBoxAdvancedBuff
-            // 
+            //
             groupBoxAdvancedBuff.BackColor = System.Drawing.Color.Transparent;
             groupBoxAdvancedBuff.Controls.Add(checkCastBuffsBetweenAttacks);
             groupBoxAdvancedBuff.Controls.Add(checkCastBuffsDuringWalkBack);
             groupBoxAdvancedBuff.Controls.Add(checkCastBuffsInTowns);
-            groupBoxAdvancedBuff.Location = new System.Drawing.Point(7, 203);
+            groupBoxAdvancedBuff.Location = new System.Drawing.Point(7, 236);
             groupBoxAdvancedBuff.Margin = new System.Windows.Forms.Padding(7, 5, 0, 0);
             groupBoxAdvancedBuff.Name = "groupBoxAdvancedBuff";
             groupBoxAdvancedBuff.Padding = new System.Windows.Forms.Padding(4, 12, 4, 4);
@@ -687,7 +746,7 @@
             grpMasteryUpdate.Controls.Add(numMasteryGap);
             grpMasteryUpdate.Controls.Add(comboLearnMastery);
             grpMasteryUpdate.Controls.Add(checkLearnMastery);
-            grpMasteryUpdate.Location = new System.Drawing.Point(7, 322);
+            grpMasteryUpdate.Location = new System.Drawing.Point(7, 355);
             grpMasteryUpdate.Margin = new System.Windows.Forms.Padding(7, 5, 0, 0);
             grpMasteryUpdate.Name = "grpMasteryUpdate";
             grpMasteryUpdate.Padding = new System.Windows.Forms.Padding(4, 12, 4, 4);
@@ -788,7 +847,7 @@
             groupAdvancedSetup.Controls.Add(checkUseTeleportSkill);
             groupAdvancedSetup.Controls.Add(checkUseDefaultAttack);
             groupAdvancedSetup.Controls.Add(checkWarlockMode);
-            groupAdvancedSetup.Location = new System.Drawing.Point(7, 422);
+            groupAdvancedSetup.Location = new System.Drawing.Point(7, 455);
             groupAdvancedSetup.Margin = new System.Windows.Forms.Padding(7, 5, 0, 0);
             groupAdvancedSetup.Name = "groupAdvancedSetup";
             groupAdvancedSetup.Padding = new System.Windows.Forms.Padding(4, 12, 4, 4);
@@ -1144,6 +1203,9 @@
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private SDUI.Controls.ComboBox comboResurrectionSkill;
+        private SDUI.Controls.Label lblHealDelay;
+        private SDUI.Controls.Label lblHealDelaySec;
+        private SDUI.Controls.NumUpDown numHealDelay;
         private SDUI.Controls.Label label3;
         private SDUI.Controls.CheckBox checkResurrectParty;
         private SDUI.Controls.CheckBox checkAcceptResurrection;

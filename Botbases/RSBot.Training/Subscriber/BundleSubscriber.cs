@@ -35,6 +35,9 @@ internal class BundleSubscriber
         EventManager.SubscribeEvent("Bundle.Resurrect.Stop", Bundles.Resurrect.Stop);
         EventManager.SubscribeEvent("Bundle.Resurrect.Invoke", Bundles.Resurrect.Invoke);
 
+        EventManager.SubscribeEvent("Bundle.PartyHeal.Stop", Bundles.PartyHeal.Stop);
+        EventManager.SubscribeEvent("Bundle.PartyHeal.Invoke", Bundles.PartyHeal.Invoke);
+
         EventManager.SubscribeEvent("Bundle.Protection.Stop", Bundles.Protection.Stop);
         EventManager.SubscribeEvent("Bundle.Protection.Invoke", Bundles.Protection.Invoke);
     }

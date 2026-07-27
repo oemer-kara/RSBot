@@ -81,6 +81,9 @@ internal class Botbase
         //Resurrect party members if needed
         Bundles.Resurrect.Invoke();
 
+        //Heal configured party members if needed
+        Bundles.PartyHeal.Invoke();
+
         //Cast buffs
         Bundles.Buff.Invoke();
 
